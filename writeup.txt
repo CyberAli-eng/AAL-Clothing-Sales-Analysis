@@ -1,0 +1,71 @@
+AAL Sales Analysis Report Summary:
+
+1.  Data Wrangling & Analysis: Standardized and treated the data. Applied Min-Max normalization to the numerical data as preferred. Executed descriptive statistics using Pandas and SciPy, uncovering significant sales distributions.
+2.  Key Insights:
+
+   High-Revenue Locations: Identified top-performing states generating maximum absolute sales.
+   Demographic Performance: Programmatically evaluated both absolute revenue and item volume, identifying the specific demographic groups driving the highest and lowest financial returns.
+   Operational Peak Periods: Hourly time-of-day analytics successfully isolated peak sales windows and off-peak gaps , providing a clear roadmap for targeted marketing interventions (Hyper-personalization/Next Best Offers).
+
+3.  Visualization & Reporting: Constructed a comprehensive dashboard using Seaborn to visualize state/group distributions and statistical spreads cleanly. All requirements—including structural box plots and probability distributions—are fully documented alongside business recommendations in the attached solution.ipynb notebook.
+
+make sure to install the required libraries using the provided requirements.txt file before running the solution.ipynb notebook.  
+pandas>=2.0.0  
+numpy>=1.20.0  
+scipy>=1.10.0  
+matplotlib>=3.5.0  
+seaborn>=0.13.0  
+scikit-learn>=1.0.0
+
+Step-by-Step Analysis Workflow
+------------------------------
+
+The analysis is broken down into four core phases inside [notebook/solution.ipynb](notebook/solution.ipynb):
+
+ Phase 1: Data Wrangling
+
+1.  Missing Data Inspection: Evaluated columns using .isna() and .notna() to ensure data integrity (found 0 nulls). Provided standard recommendations for handling missing or incorrect data (dropping vs. imputation).
+2.  Whitespace Cleaning: Stripped leading/trailing whitespaces in categorical columns (State, Group, Time) discovered during manual inspection.
+3.  Date Processing: Parsed raw date strings into standard Python datetime objects.
+4.  Data Normalization: Normalized continuous columns (Unit and Sales) to the range $\[0, 1\]$ using Min-Max scaling.
+5.  GroupBy Insights: Discussed the architectural utility of the groupby() function for memory-efficient data chunking (splitting) and merging.
+
+ Phase 2: Data Analysis
+
+1.  Descriptive Statistics: Calculated mean, median, mode, and standard deviation for the Sales and Unit columns.
+2.  Performance Identification: Identified the highest and lowest revenue-generating demographic groups and states.
+3.  Statistical Significance Testing: Executed a One-Way ANOVA test (scipy.stats.foneway) to verify if the differences in sales volumes across states and demographics are statistically significant.
+4.  Timeframe Reporting: Generated aggregated tables for weekly, monthly, and quarterly performance.
+
+ Phase 3: Data Visualization
+
+Constructed a premium visualization suite using Seaborn including:
+
+   Box plots & Distribution plots (with KDE) for descriptive statistics.
+   State-wise and Group-wise bar plots to analyze product performance by geography and demographics.
+   Time-of-the-day analysis to find peak and off-peak periods.
+   C-Suite Dashboard combining:
+       Daily Sales Trend (Line Plot)
+       Weekly Sales Volume (Bar Plot)
+       Monthly Sales Volume (Bar Plot)
+       Quarterly State Share (Pie Chart)
+
+ Phase 4: Strategic S&M Recommendations
+
+Formulated C-suite recommendations including:
+
+   Targeted regional geofenced campaigns for underperforming states (WA, NT, TAS).
+   Family-oriented marketing messaging (justified by ANOVA statistical uniformity across demographics).
+   Timing promotional pushes (newsletter drops, app push notifications) at peak hours (Morning/Afternoon).
+   Holiday stocking adjustments to support the December surge.
+
+  
+
+Core Findings Summary
+---------------------
+
+   Total Q4 Sales: $340,302,500 AUD across 136,121 units.
+   Pricing: AAL has a uniform pricing model where every unit sold is priced at exactly $2,500 AUD (Sales / Unit = 2500 for all 7,560 rows).
+   Location Variance (ANOVA): Differences in sales across states are highly statistically significant ($p \\approx 0.0$). Victoria (VIC) leads with $105,565,000 AUD (31.0% share), while Western Australia (WA) lags at $22,152,500 AUD (6.5% share).
+   Demographics (ANOVA): Sales volumes across demographics are not statistically significant ($p \\approx 0.838$). Products perform nearly equally across Men ($85.75M), Women ($85.44M), Kids ($85.07M), and Seniors ($84.04M).
+   Temporal Volume: Peak sales occur in the Morning and Afternoon. December is the peak month ($135.3M), showing a 49% increase over November ($90.6M).
